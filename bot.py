@@ -10,14 +10,18 @@ def handle_start(message):
 
 @bot.message_handler(commands=['help'])
 def handle_help(message):
-    bot.send_message(message.chat.id, "Доступные команды:  ...")
-    # Допиши команды бота
-
+    bot.send_message(message.chat.id, '''Доступные команды:\n
+    - `/start` - начать работу с ботом и получить приветственное сообщение.\n
+    - `/help` - получить список доступных команд.\n
+    - `/show_city <city_name>` - отобразить указанный город на карте.\n
+    - `/remember_city <city_name>` - сохранить город в список избранных.\n
+    - `/show_my_cities` - показать все сохраненные города.\n
+    ''')
 
 @bot.message_handler(commands=['show_city'])
 def handle_show_city(message):
     city_name = message.text.split()[-1]
-    # Реализуй отрисовку города по запросу
+    manager.create_grapf(f'{message.from_user.id}.png', city_name)
 
 
 @bot.message_handler(commands=['remember_city'])
@@ -32,8 +36,8 @@ def handle_remember_city(message):
 @bot.message_handler(commands=['show_my_cities'])
 def handle_show_visited_cities(message):
     cities = manager.select_cities(message.chat.id)
-    # Реализуй отрисовку всех городов
-
+    for city in cities:
+        manager.create_grapf(f'{message.from_user.id}.png', city)
 
 if __name__=="__main__":
     manager = DB_Map(DATABASE)
